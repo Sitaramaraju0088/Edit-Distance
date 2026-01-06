@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Input Two Strings</title>
+<style>
+  body{font-family:Segoe UI,Arial, sans-serif;max-width:720px;margin:2rem auto;padding:1rem}
+  label{display:block;margin:.5rem 0}
+  input[type="text"]{width:100%;padding:.5rem;font-size:1rem}
+  button{margin-top:.5rem;padding:.5rem 1rem}
+</style>
+</head>
+<body>
+  <h1>Enter two strings</h1>
+  <form id="pairForm">
+    <label for="s1">String 1
+      <input id="s1" name="s1" type="text" placeholder="Type first string" required>
+    </label>
+    <label for="s2">String 2
+      <input id="s2" name="s2" type="text" placeholder="Type second string" required>
+    </label>
+    <button type="submit">Submit</button>
+  </form>
+
+  <div id="result" aria-live="polite" style="margin-top:1rem"></div>
+
+  <script>
+    document.getElementById('pairForm').addEventListener('submit', async function(e){
+      e.preventDefault();
+      const s1 = document.getElementById('s1').value;
+      const s2 = document.getElementById('s2').value;
+      const resEl = document.getElementById('result');
+      resEl.textContent = 'Calculating...';
+      try {
+        const resp = await fetch('/compare', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ str1: s1, str2: s2 })
+        });
+        const text = await resp.text();
+        resEl.textContent = text; 
+      } catch (err) {
+        resEl.textContent = 'Error: ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
